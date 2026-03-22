@@ -1,0 +1,245 @@
+const translations = {
+    en: {
+        map: "Map",
+        cost_analysis: "Cost Analysis",
+        routes: "Routes",
+        products: "Products",
+        risk_tariff: "Risk & Tariff",
+        scenario_compare: "Scenario Compare",
+        scenario_view: "Scenario View",
+        total_cost: "Total Cost",
+        origins: "Origins",
+        destinations: "Destinations",
+        filter_routes: "Filter Routes",
+        origin: "Origin",
+        destination: "Destination",
+        all: "All",
+        tc: "TC",
+        dc: "DC",
+        factory: "Factory",
+        apply_filters: "Apply Filters",
+        reset_all: "Reset All",
+        replenishment: "Replenishment",
+        fulfillment: "Fulfillment",
+        output_summary: "Output Summary",
+        select_all: "Select All",
+        clear_all: "Clear All",
+        japanese: "Japanese",
+        hindi: "Hindi",
+        korean: "Korean",
+        spanish: "Spanish",
+        chinese: "Chinese",
+        sapporo: "Sapporo",
+        sendai: "Sendai",
+        tokyo: "Tokyo",
+        osaka: "Osaka"
+    },
+    ja: {
+        map: "地図",
+        cost_analysis: "コスト分析",
+        routes: "ルート",
+        products: "製品",
+        risk_tariff: "リスクと関税",
+        scenario_compare: "シナリオ比較",
+        scenario_view: "シナリオビュー",
+        total_cost: "総コスト",
+        origins: "起点",
+        destinations: "目的地",
+        filter_routes: "ルートをフィルター",
+        origin: "出発地",
+        destination: "到着地",
+        all: "すべて",
+        tc: "TC",
+        dc: "DC",
+        factory: "工場",
+        apply_filters: "フィルターを適用",
+        reset_all: "すべてリセット",
+        replenishment: "補充",
+        fulfillment: "フルフィルメント",
+        output_summary: "出力サマリー",
+        select_all: "すべて選択",
+        clear_all: "すべて解除",
+        japanese: "日本語",
+        hindi: "ヒンディー語",
+        korean: "韓国語",
+        spanish: "スペイン語",
+        chinese: "中国語",
+        sapporo: "札幌",
+        sendai: "仙台",
+        tokyo: "東京",
+        osaka: "大阪"
+    },
+    hi: {
+        map: "मानचित्र",
+        cost_analysis: "लागत विश्लेषण",
+        routes: "मार्ग",
+        products: "उत्पाद",
+        risk_tariff: "जोखिम और शुल्क",
+        scenario_compare: "परिदृश्य तुलना",
+        scenario_view: "परिदृश्य दृश्य",
+        total_cost: "कुल लागत",
+        origins: "मूल",
+        destinations: "गंतव्य",
+        filter_routes: "मार्ग फ़िल्टर करें",
+        origin: "मूल",
+        destination: "गंतव्य",
+        all: "सभी",
+        tc: "टीसी",
+        dc: "डीसी",
+        factory: "फ़ैक्टरी",
+        apply_filters: "फ़िल्टर लागू करें",
+        reset_all: "सभी रीसेट करें",
+        replenishment: "पुनःपूर्ति",
+        fulfillment: "पूर्ति",
+        output_summary: "आउटपुट सारांश",
+        select_all: "सभी चुनें",
+        clear_all: "सभी साफ़ करें",
+        japanese: "जापानी",
+        hindi: "हिंदी",
+        korean: "कोरियाई",
+        spanish: "स्पेनिश",
+        chinese: "चीनी",
+        sapporo: "सपोरो",
+        sendai: "सेंडाई",
+        tokyo: "टोक्यो",
+        osaka: "ओसाका"
+    },
+    ko: {
+        map: "지도",
+        cost_analysis: "비용 분석",
+        routes: "경로",
+        products: "제품",
+        risk_tariff: "리스크 및 관세",
+        scenario_compare: "시나리오 비교",
+        scenario_view: "시나리오 보기",
+        total_cost: "총 비용",
+        origins: "출처",
+        destinations: "목적지",
+        filter_routes: "경로 필터링",
+        origin: "출발지",
+        destination: "목적지",
+        all: "전체",
+        tc: "TC",
+        dc: "DC",
+        factory: "공장",
+        apply_filters: "필터 적용",
+        reset_all: "모두 초기화",
+        replenishment: "보충",
+        fulfillment: "풀필먼트",
+        output_summary: "출력 요약",
+        select_all: "전체 선택",
+        clear_all: "전체 해제",
+        japanese: "일본어",
+        hindi: "힌디어",
+        korean: "한국어",
+        spanish: "스페인어",
+        chinese: "중국어",
+        sapporo: "삿포로",
+        sendai: "센다이",
+        tokyo: "도쿄",
+        osaka: "오사카"
+    },
+    es: {
+        map: "Mapa",
+        cost_analysis: "Análisis de costos",
+        routes: "Rutas",
+        products: "Productos",
+        risk_tariff: "Riesgo y Aranceles",
+        scenario_compare: "Comparar escenarios",
+        scenario_view: "Vista de escenario",
+        total_cost: "Costo total",
+        origins: "Orígenes",
+        destinations: "Destinos",
+        filter_routes: "Filtrar rutas",
+        origin: "Origen",
+        destination: "Destino",
+        all: "Todo",
+        tc: "TC",
+        dc: "DC",
+        factory: "Fábrica",
+        apply_filters: "Aplicar filtros",
+        reset_all: "Restablecer todo",
+        replenishment: "Reabastecimiento",
+        fulfillment: "Cumplimiento",
+        output_summary: "Resumen de salida",
+        select_all: "Seleccionar todo",
+        clear_all: "Borrar todo",
+        japanese: "Japonés",
+        hindi: "Hindi",
+        korean: "Coreano",
+        spanish: "Español",
+        chinese: "Chino",
+        sapporo: "Sapporo",
+        sendai: "Sendai",
+        tokyo: "Tokio",
+        osaka: "Osaka"
+    },
+    zh: {
+        map: "地图",
+        cost_analysis: "成本分析",
+        routes: "路线",
+        products: "产品",
+        risk_tariff: "风险与关税",
+        scenario_compare: "方案比较",
+        scenario_view: "方案查看",
+        total_cost: "总成本",
+        origins: "起点",
+        destinations: "目的地",
+        filter_routes: "筛选路线",
+        origin: "起点",
+        destination: "终点",
+        all: "全部",
+        tc: "TC",
+        dc: "DC",
+        factory: "工厂",
+        apply_filters: "应用筛选",
+        reset_all: "重置全部",
+        replenishment: "补给",
+        fulfillment: "履约",
+        output_summary: "输出摘要",
+        select_all: "全选",
+        clear_all: "清除全部",
+        japanese: "日语",
+        hindi: "印地语",
+        korean: "韩语",
+        spanish: "西班牙语",
+        chinese: "中文",
+        sapporo: "札幌",
+        sendai: "仙台",
+        tokyo: "东京",
+        osaka: "大阪"
+    }
+};
+
+function changeLanguage(lang) {
+    // 🌍 Robust Translator: Cycles through ALL elements with i18n attributes
+    // This design works if the site has 1 page or 100 pages.
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        
+        // Handle standard text content
+        if (translations[lang] && translations[lang][key]) {
+            el.innerText = translations[lang][key];
+        } else {
+            console.warn(`Translation key '${key}' missing for language '${lang}'`);
+        }
+        
+        // Bonus: Handle tooltips/titles if they have their own i18n markers
+        const titleKey = el.getAttribute('data-i18n-title');
+        if (titleKey && translations[lang][titleKey]) {
+            el.title = translations[lang][titleKey];
+        }
+    });
+    
+    // Save preference globally for cross-page consistency
+    localStorage.setItem('preferred_lang', lang);
+    
+    // Update the HTML lang attribute for accessibility/SEO
+    document.documentElement.lang = lang;
+}
+
+// Global initialization
+document.addEventListener('DOMContentLoaded', () => {
+    const savedLang = localStorage.getItem('preferred_lang') || 'en';
+    changeLanguage(savedLang);
+});

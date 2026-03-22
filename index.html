@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Supply Chain Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Top Navbar -->
+        <nav class="navbar glass">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-network-wired" style="color: white; font-size: 16px;"></i>
+                </div>
+                <span style="font-weight: 600; font-size: 14px; opacity: 0.9;">Live Supply Chain Intelligence</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-map"></i>
+                    <span data-i18n="map">Map</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span data-i18n="cost_analysis">Cost Analysis</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span data-i18n="routes">Routes</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-box"></i>
+                    <span data-i18n="products">Products</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span data-i18n="risk_tariff">Risk & Tariff</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-columns"></i>
+                    <span data-i18n="scenario_compare">Scenario Compare</span>
+                </a>
+            </div>
+
+            <div class="language-selector">
+                <button class="lang-btn" id="lang-menu-btn">
+                    <i class="fas fa-globe"></i>
+                </button>
+                <div class="lang-dropdown glass" id="lang-dropdown">
+                    <div class="lang-option" onclick="selectLanguage('ja')">
+                        <span class="flag">🇯🇵</span>
+                        <span data-i18n="japanese">Japanese</span>
+                    </div>
+                    <div class="lang-option" onclick="selectLanguage('hi')">
+                        <span class="flag">🇮🇳</span>
+                        <span data-i18n="hindi">Hindi</span>
+                    </div>
+                    <div class="lang-option" onclick="selectLanguage('ko')">
+                        <span class="flag">🇰🇷</span>
+                        <span data-i18n="korean">Korean</span>
+                    </div>
+                    <div class="lang-option" onclick="selectLanguage('es')">
+                        <span class="flag">🇪🇸</span>
+                        <span data-i18n="spanish">Spanish</span>
+                    </div>
+                    <div class="lang-option" onclick="selectLanguage('zh')">
+                        <span class="flag">🇨🇳</span>
+                        <span data-i18n="chinese">Chinese</span>
+                    </div>
+                    <div class="lang-option" onclick="selectLanguage('en')">
+                        <span class="flag">🇺🇸</span>
+                        <span>English</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Secondary Nav -->
+        <div class="secondary-nav">
+            <div class="scenario-select">
+                <span data-i18n="scenario_view">Scenario View</span>
+                <span style="color: white; font-weight: 500;">v1.0 - Baseline Y2024</span>
+                <i class="fas fa-chevron-down" style="font-size: 10px; opacity: 0.5;"></i>
+            </div>
+
+            <div class="summary-stats">
+                <div class="stat-pill">
+                    <span style="font-weight: 600; color: white;">83</span>
+                    <span data-i18n="routes">routes</span>
+                    <span style="opacity: 0.3;">|</span>
+                    <span style="font-weight: 600; color: white;">¥2.4億</span>
+                </div>
+                <div class="stat-pill">
+                    <i class="fas fa-th-large"></i>
+                    <span data-i18n="output_summary">Output Summary</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Map Area -->
+        <main class="main-map">
+            <!-- Advanced Interactive SVG Map -->
+            <div id="live-map-container" class="map-grid">
+                <!-- SVG Map Silhouette of Japan -->
+                <svg id="japan-map-svg" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <linearGradient id="grad-line" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color: rgba(37, 99, 235, 0.1)" />
+                            <stop offset="50%" style="stop-color: rgba(37, 99, 235, 0.8)" />
+                            <stop offset="100%" style="stop-color: rgba(37, 99, 235, 0.1)" />
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="3" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                    </defs>
+                    
+                    <!-- Detailed Live SVG Paths for Japan -->
+                    <g class="japan-islands">
+                        <!-- Hokkaido -->
+                        <path class="map-land" d="M780,140 L810,120 L860,110 L920,130 L940,170 L930,220 L880,250 L840,260 L790,240 L760,190 Z" />
+                        <!-- Honshu -->
+                        <path class="map-land" d="M740,250 L780,270 L790,320 L750,380 L730,450 L680,510 L630,550 L580,580 L520,600 L460,590 L420,560 L400,520 L440,480 L500,450 L600,400 L680,320 L720,280 Z" />
+                        <!-- Shikoku -->
+                        <path class="map-land" d="M500,610 L540,610 L550,640 L520,660 L480,650 Z" />
+                        <!-- Kyushu -->
+                        <path class="map-land" d="M380,630 L420,620 L440,660 L420,720 L370,750 L330,730 L340,680 Z" />
+                    </g>
+                    
+                    <g id="routes-layer"></g>
+                    <g id="points-layer"></g>
+                </svg>
+
+                <!-- UI Overlays for Data Entry (Demo) -->
+                <div class="map-controls glass">
+                    <button onclick="simulateNewRoute()" class="primary-btn" style="width: auto; padding: 6px 15px;">
+                        <i class="fas fa-plus"></i> Add Test Data
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Overlay controls on map if needed -->
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="sidebar glass">
+            <div class="stat-grid">
+                <div class="stat-card glass" style="background: rgba(255,255,255,0.03)">
+                    <span class="stat-label" data-i18n="total_cost">Total Cost</span>
+                    <span class="stat-value">¥2.4億</span>
+                </div>
+                <div class="stat-card glass" style="background: rgba(255,255,255,0.03)">
+                    <span class="stat-label" data-i18n="routes">Routes</span>
+                    <span class="stat-value">83</span>
+                </div>
+                <div class="stat-card glass" style="background: rgba(255,255,255,0.03)">
+                    <span class="stat-label" data-i18n="origins">Origins</span>
+                    <span class="stat-value">4</span>
+                </div>
+                <div class="stat-card glass" style="background: rgba(255,255,255,0.03)">
+                    <span class="stat-label" data-i18n="destinations">Destinations</span>
+                    <span class="stat-value">49</span>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <span class="stat-label" data-i18n="filter_routes">Filter Routes</span>
+                <div class="filter-tabs">
+                    <div class="filter-tab active" data-i18n="origin">Origin</div>
+                    <div class="filter-tab" data-i18n="destination">Destination</div>
+                </div>
+
+                <div class="filter-tabs" style="margin-top: -8px;">
+                    <div class="filter-tab active" data-i18n="all">All</div>
+                    <div class="filter-tab" data-i18n="tc">TC</div>
+                    <div class="filter-tab" data-i18n="dc">DC</div>
+                    <div class="filter-tab" data-i18n="factory">Factory</div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--accent-blue); margin-bottom: 5px;">
+                    <span>4 of 4 selected</span>
+                    <div>
+                        <span data-i18n="select_all" style="cursor: pointer; margin-right: 10px;">Select All</span>
+                        <span data-i18n="clear_all" style="cursor: pointer;">Clear All</span>
+                    </div>
+                </div>
+
+                <div class="checkbox-list">
+                    <label class="checkbox-item">
+                        <input type="checkbox" checked>
+                        <div class="color-dot" style="background: var(--accent-blue);"></div>
+                        <span>TC Hokkaido</span>
+                        <span style="margin-left: auto; opacity: 0.5; font-size: 10px;">TRANSFER CENTER</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" checked>
+                        <div class="color-dot" style="background: var(--success-green);"></div>
+                        <span>DC Niigata</span>
+                        <span style="margin-left: auto; opacity: 0.5; font-size: 10px;">DISTRIBUTION CENTER</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" checked>
+                        <div class="color-dot" style="background: var(--danger-red);"></div>
+                        <span>Factory Okayama</span>
+                        <span style="margin-left: auto; opacity: 0.5; font-size: 10px;">FACTORY</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" checked>
+                        <div class="color-dot" style="background: #fbbf24;"></div>
+                        <span>Factory Miyagi</span>
+                        <span style="margin-left: auto; opacity: 0.5; font-size: 10px;">FACTORY</span>
+                    </label>
+                </div>
+
+                <div class="btn-row">
+                    <button class="primary-btn" data-i18n="apply_filters">Apply Filters</button>
+                    <button class="secondary-btn" data-i18n="reset_all">Reset All</button>
+                </div>
+            </div>
+
+            <div class="flow-type-section">
+                <span class="stat-label">FLOW TYPE</span>
+                <div class="flow-btns">
+                    <div class="flow-btn" data-i18n="replenishment">Replenishment</div>
+                    <div class="flow-btn active-yellow" data-i18n="fulfillment">Fulfillment</div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
